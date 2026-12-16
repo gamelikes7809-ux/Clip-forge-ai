@@ -1,0 +1,9 @@
+{
+  "name": "ClipForge AI",
+  "short_name": "ClipForge",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "description": "A free browser-based video clipping MVP"
+}

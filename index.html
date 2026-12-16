@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>ClipForge AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1a1c22;--muted:#a5a9b4;--line:#30333d;--accent:#a6ff5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f5f7;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{font-weight:850;letter-spacing:.5px;font-size:20px}.logo span{color:var(--accent)}
+.pill{font-size:11px;border:1px solid #3c5c2b;color:var(--accent);padding:5px 9px;border-radius:30px}
+h1{font-size:25px;margin:12px 0 5px}p.sub{color:var(--muted);margin:0 0 18px;line-height:1.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0}
+.card h2{font-size:16px;margin:0 0 12px}
+input,button,select{font:inherit}
+input[type=file]{width:100%;padding:13px;background:#111318;border:1px dashed #505563;border-radius:12px;color:#d9dce3}
+video{width:100%;max-height:330px;background:#050505;border-radius:12px;margin-top:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+input[type=number],select{width:100%;background:#111318;color:#fff;border:1px solid var(--line);border-radius:9px;padding:11px}
+.field{flex:1;min-width:115px}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;background:var(--accent);color:#10130d;cursor:pointer}
+button.secondary{background:#30333d;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
+button.danger{background:#512a30;color:#ffdce0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.status{padding:10px 12px;border-radius:10px;background:#111318;color:#cbd0d9;font-size:13px;white-space:pre-wrap}
+.clip{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.clip strong{font-size:14px}.clip span{color:var(--muted);font-size:12px}
+.bar{height:8px;background:#30333d;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.hidden{display:none!important}
+footer{color:#777e8b;font-size:11px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">CLIPFORGE <span>AI</span></div><div class="pill">ANDROID MVP · FREE</div></header>
+<h1>Turn long videos into Shorts</h1>
+<p class="sub">Select a video, find high-activity moments, trim clips and export them as vertical videos.</p>
+
+<section class="card">
+<h2>1. Choose a video</h2>
+<input id="file" type="file" accept="video/*">
+<div id="videoWrap" class="hidden">
+<video id="player" controls playsinline></video>
+<div class="small" id="fileInfo"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Find interesting moments</h2>
+<p class="small">The scanner looks for louder / more active audio sections. These are suggestions, not guaranteed funny moments.</p>
+<div class="row">
+<button id="scan" disabled>Scan audio</button>
+<button id="clearSuggestions" class="secondary" disabled>Clear suggestions</button>
+</div>
+<div class="bar"><i id="progress"></i></div>
+<div id="suggestions" class="small" style="margin-top:10px">Upload a video to begin.</div>
+</section>
+
+<section class="card">
+<h2>3. Create a clip</h2>
+<div class="row">
+<div class="field"><label for="start">Start time (seconds)</label><input id="start" type="number" min="0" step="0.1" value="0"></div>
+<div class="field"><label for="end">End time (seconds)</label><input id="end" type="number" min="0" step="0.1" value="20"></div>
+</div>
+<label for="ratio">Output layout</label>
+<select id="ratio"><option value="vertical">Vertical 9:16 (Shorts)</option><option value="original">Original video ratio</option></select>
+<div class="row" style="margin-top:12px">
+<button id="add" disabled>Add clip to list</button>
+<button id="useCurrent" class="secondary" disabled>Use current video time</button>
+</div>
+<p class="small">Tip: For a Short, try a focused 15–45 second moment. You can add multiple clips before exporting.</p>
+</section>
+
+<section class="card">
+<h2>4. Your clips</h2>
+<div id="clips"><p class="small">No clips added yet.</p></div>
+<div class="row" style="margin-top:12px">
+<button id="export" disabled>Export all clips</button>
+<button id="clearClips" class="secondary" disabled>Clear list</button>
+</div>
+<div id="exportStatus" class="status" style="margin-top:12px">Exports are created on your device. Keep this tab open while exporting.</div>
+</section>
+
+<section class="card">
+<h2>Important</h2>
+<p class="small">Only process videos you own or have permission to use. This tool does not download videos from YouTube or bypass creator permissions, copyright rules or platform restrictions. Exported files are WebM in this MVP; YouTube accepts supported video uploads, but check playback on your device before publishing.</p>
+</section>
+<footer>ClipForge AI · MVP 0.1 · Runs in your browser</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
